@@ -1,0 +1,138 @@
+{
+  "menu": [
+    {
+      "url": "/",
+      "name": "Configuraciones",
+      "icon": "menu-icon icon-base bx bx-cog",
+      "slug": "dashboard",
+      "submenu": [
+        {
+          "url": "/impuesto-salarial",
+          "name": "Impuesto Salarial",
+          "slug": "dashboard-analytics"
+        },
+        {
+          "url": "/seguridadSocial",
+          "name": "Seguridad Social",
+          "slug": "dashboard-crm"
+        },
+        {
+          "url": "/associationSettings",
+          "name": "Association Settings",
+          "slug": "app-ecommerce-dashboard"
+        },
+        {
+          "url": "https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo-1/app/logistics/dashboard",
+          "name": "Detalles Compañía",
+          "slug": "app-logistics-dashboard",
+          "target": "_blank"
+        },
+        {
+          "url": "/moneda",
+          "name": "Monedas",
+          "slug": "moneda"
+        },
+        {
+          "url": "/vacaciones",
+          "name": "Vacaciones",
+          "slug": "app-academy-dashboard"
+        },
+        {
+          "url": "/impuestoFamiliar",
+          "name": "Impuesto Familiar",
+          "slug": "app-academy-dashboard"
+        },
+        {
+          "url": "/estadoCivil",
+          "name": "Estado Civil",
+          "slug": "app-academy-dashboard"
+        }
+      ]
+    },
+    {
+      "name": "Compañía",
+      "icon": "menu-icon icon-base bx bx-buildings",
+      "slug": "layouts",
+      "submenu": [
+        {
+          "url": "/userManagement",
+          "name": "Manage User",
+          "slug": "layouts-without-menu"
+        },
+        {
+          "url": "/emailManagement",
+          "name": "Manage Email",
+          "slug": "layouts-without-navbar"
+        },
+        {
+          "url": "/branchManage",
+          "name": "Administrar Sucursal",
+          "slug": "layouts-container"
+        },
+        {
+          "url": "/departmentManage",
+          "name": "Departamento",
+          "slug": "layouts-fluid"
+        },
+        {
+          "url": "/journalManage",
+          "name": "Manage Journal",
+          "slug": "layouts-blank"
+        }
+      ]
+    },
+    {
+      "name": "Empleado",
+      "icon": "menu-icon icon-base bx bx-user",
+      "slug": "front-pages",
+      "submenu": [
+        {
+          "url": "/employeeList",
+          "name": "Empleado Maestro",
+          "slug": "front-pages-landing"
+        }
+      ]
+    },
+    {
+      "name": "Nómina",
+      "icon": "menu-icon icon-base bx bx-receipt",
+      "slug": "laravel-example",
+      "submenu": [
+        {
+          "url": "/employeeVacation",
+          "name": "Vacaciones Empleados",
+          "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/managePayroll",
+          "name": "Manage Employee Payroll",
+          "slug": "laravel-example-user-management"
+        }
+      ]
+    },
+    {
+      "name": "Informe",
+      "icon": "menu-icon icon-base bx bx-news",
+      "slug": "app-email",
+      "submenu": [
+        {
+          "url": "/employeeSalaryLetter",
+          "name": "Carta de Salario",
+          "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/managePayroll",
+          "name": "Manage Employee Payroll",
+          "slug": "laravel-example-user-management"
+        }
+      ]
+    },
+    {
+      "url": "https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo-1/app/chat",
+      "name": "Contrato",
+      "icon": "menu-icon icon-base bx bx-chat",
+      "slug": "app-chat",
+      "target": "_blank"
+    }
+  ]
+}
