@@ -124,6 +124,11 @@
           "url": "/managePayroll",
           "name": "Manage Employee Payroll",
           "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/worksheet",
+          "name": "Hoja de Trabajo de Nómina",
+          "slug": "laravel-example-user-management"
         }
       ]
     },

@@ -4,12 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Traits\BelongsToCompany;
 
 class Employee extends Model
 {
     use HasFactory;
 
     public $timestamps = false;
+
+    use BelongsToCompany;
 
     protected $table = 'employee';
 
@@ -46,4 +49,14 @@ class Employee extends Model
         'Created_Date'
     ];
         
+    public function socialSecurity()
+{
+    return $this->belongsTo(SocialSecurity::class,'SocialSecurity','ID');
+}
+
+public function association()
+{
+    return $this->belongsTo(Association::class,'Association','ID');
+}
+
 }

@@ -64,6 +64,7 @@ use App\Http\Controllers\marenco\empleado\EmployeeList;
 use App\Http\Controllers\marenco\nomina\VacacionesEmpleado;
 use App\Http\Controllers\marenco\nomina\ManagePayroll;
 use App\Http\Controllers\marenco\informe\EmployeeSalaryLetter;
+use App\Http\Controllers\marenco\informe\Worksheet;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
 
 
@@ -200,6 +201,9 @@ Route::post('/department/update/{id}',[DepartmentManage::class, 'update'])->name
 Route::delete('/department/delete/{id}',[DepartmentManage::class, 'destroy'])->name('department.delete');
 
 
+Route::post('/branch/store', [BranchManage::class, 'store']);
+Route::post('/branch/update/{id}', [BranchManage::class, 'update']);
+Route::delete('/branch/delete/{id}', [BranchManage::class, 'destroy']);
 
 Route::get('/impuestoSalarial', [ImpuestoSalarial::class, 'index'])->name('impuestoSalarial');
 
@@ -219,5 +223,13 @@ Route::post('/earning/search', [ManagePayroll::class, 'search'])->name('earning.
 //MODALES
 Route::post('/employee-details', [EmployeeList::class, 'employeeDetails'])->name('employee.details');
 
+
+
+Route::get('/worksheet', [Worksheet::class, 'index'])->name('worksheet.index');
+Route::get('/worksheet/data', [Worksheet::class, 'data'])->name('worksheet.data');
+Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
+Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
+Route::get('/worksheet/months', [Worksheet::class, 'getMonths'])->name('worksheet.months');
+Route::get('/worksheet/periods', [Worksheet::class, 'getPeriods'])->name('worksheet.periods');
 
 });

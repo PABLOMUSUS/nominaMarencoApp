@@ -39,4 +39,8 @@ class Earning extends Model
         'DateCount',
       ];
         
+      public function employee()
+      {
+        return $this->belongsTo(Employee::class,'Emp_ID','Emp_ID');
+      }
 }
