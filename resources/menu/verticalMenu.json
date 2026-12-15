@@ -121,18 +121,23 @@
           "slug": "laravel-example-user-management"
         },
         {
-          "url": "/managePayroll",
-          "name": "Manage Employee Payroll",
+          "url": "/vacation-report",
+          "name": "Vacation Report",
           "slug": "laravel-example-user-management"
         },
         {
-          "url": "/worksheet",
-          "name": "Hoja de Trabajo de Nómina",
+          "url": "/employee-aguinaldo",
+          "name": "Empleado Aguinaldo",
           "slug": "laravel-example-user-management"
         },
         {
-          "url": "/summary-worksheet",
-          "name": "Payroll Summary",
+          "url": "/salary-report",
+          "name": "Salario Mensual",
+          "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/row-list-report",
+          "name": "Lista de Filas",
           "slug": "laravel-example-user-management"
         }
       ]

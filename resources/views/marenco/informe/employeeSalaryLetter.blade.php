@@ -6,7 +6,7 @@
 
 
 <div class="card">
-    <h5 class="card-header">Lista de días de Vacaciones</h5>
+    <h5 class="card-header">Carta de Salario</h5>
 
     <div class="card-body">
         
@@ -30,8 +30,92 @@
 
 </div>
 
+<hr>
+
+        {{-- Aquí aparecerá la constancia --}}
+        <div id="salaryLetterContainer"></div>
+
     </div>
 </div>
 
 
 @endsection
+
+@push('datatable-scripts')
+<script>
+$(document).ready(function () {
+
+$('#EmployeeID').change(function () {
+
+    let employeeID = $(this).val();
+
+    $('#salaryLetterContainer').html('');
+
+    if (!employeeID) {
+        return;
+    }
+
+    $.ajax({
+        url: "{{ route('employee.salary.letter') }}",
+        type: "POST",
+        data: {
+            employee_salary_letter_id: employeeID,
+            _token: "{{ csrf_token() }}"
+        },
+        success: function (response) {
+            $('#salaryLetterContainer').html(response);
+        },
+        error: function (xhr) {
+            $('#salaryLetterContainer').html(
+                '<div class="alert alert-danger">' +
+                'Error al consultar el empleado.' +
+                '</div>'
+            );
+        }
+    });
+
+});
+
+});
+</script>
+@endpush
+
+
+<style>
+
+<style>
+@media print {
+
+    @page {
+        size: letter portrait;
+        margin: 8mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #salaryLetterContainer,
+    #salaryLetterContainer * {
+        visibility: visible !important;
+    }
+
+    #salaryLetterContainer {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    button,
+    .btn {
+        display: none !important;
+    }
+
+}
+
+</style>    

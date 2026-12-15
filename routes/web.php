@@ -64,8 +64,10 @@ use App\Http\Controllers\marenco\empleado\EmployeeList;
 use App\Http\Controllers\marenco\nomina\VacacionesEmpleado;
 use App\Http\Controllers\marenco\nomina\ManagePayroll;
 use App\Http\Controllers\marenco\informe\EmployeeSalaryLetter;
-use App\Http\Controllers\marenco\informe\Worksheet;
-use App\Http\Controllers\marenco\informe\SummaryWorksheet;
+use App\Http\Controllers\marenco\informe\EmployeeVacationReport;
+use App\Http\Controllers\marenco\informe\EmployeeAguinaldo;
+use App\Http\Controllers\marenco\informe\SalaryReport;
+use App\Http\Controllers\marenco\informe\RowListReport;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
 
 
@@ -169,48 +171,17 @@ Route::post('/vacation/store', [Vacaciones::class, 'store'])->name('vacation.sto
 Route::post('/vacation/update/{id}', [Vacaciones::class, 'update'])->name('vacation.update');
 Route::delete('/vacation/delete/{id}', [Vacaciones::class, 'destroy'])->name('vacation.destroy');
  
-Route::get('/seguridadSocial', [SeguridadSocial::class, 'index'])->name('seguridadSocial');
-Route::post('/social-security/store', [SeguridadSocial::class, 'store'])->name('social-security.store');
-Route::post('/social-security/update/{id}',[SeguridadSocial::class, 'update'])->name('social-security.update');
-Route::delete('/social-security/delete/{id}',[SeguridadSocial::class, 'destroy'])->name('social-security.delete');
-
-
-// IMPUESTO SALARIAL
 Route::get('/impuesto-salarial', [ImpuestoSalarial::class, 'index'])->name('impuesto-salarial');
-Route::post('/settings/store',[ImpuestoSalarial::class, 'store'])->name('settings.store');
-Route::post('/settings/update/{id}',[ImpuestoSalarial::class, 'update'])->name('settings.update');
-Route::delete('/settings/delete/{id}',[ImpuestoSalarial::class, 'destroy'])->name('settings.delete');
-
-// IMPUESTO FAMILIAR
+//Route::get('/estadoCivil', [EstadoCivil::class, 'index'])->name('estadoCivil');
 Route::get('/impuestoFamiliar', [ImpuestoFamiliar::class, 'index'])->name('impuestoFamiliar');
-Route::post('/family-tax/store',[ImpuestoFamiliar::class, 'store'])->name('family-tax.store');
-Route::post('/family-tax/update/{id}',[ImpuestoFamiliar::class, 'update'])->name('family-tax.update');
-Route::delete('/family-tax/delete/{id}',[ImpuestoFamiliar::class, 'destroy'])->name('family-tax.delete');
-
-
-// ASOCIACIÓN
-Route::get('/associationSettings', [AssociationSettings::class, 'index'])->name('associationSettings');
-Route::post('/association/store',[AssociationSettings::class, 'store'])->name('association.store');
-Route::post('/association/update/{id}',[AssociationSettings::class, 'update'])->name('association.update');
-Route::delete('/association/delete/{id}',[AssociationSettings::class, 'destroy'])->name('association.delete');
-
-
-// DEPARTAMENTOS
-Route::get('/departmentManage', [DepartmentManage::class, 'index'])->name('departmentManage');
-Route::post('/department/store',[DepartmentManage::class, 'store'])->name('department.store');
-Route::post('/department/update/{id}',[DepartmentManage::class, 'update'])->name('department.update');
-Route::delete('/department/delete/{id}',[DepartmentManage::class, 'destroy'])->name('department.delete');
-
-
-Route::post('/branch/store', [BranchManage::class, 'store']);
-Route::post('/branch/update/{id}', [BranchManage::class, 'update']);
-Route::delete('/branch/delete/{id}', [BranchManage::class, 'destroy']);
-
 Route::get('/impuestoSalarial', [ImpuestoSalarial::class, 'index'])->name('impuestoSalarial');
+Route::get('/seguridadSocial', [SeguridadSocial::class, 'index'])->name('seguridadSocial');
+Route::get('/associationSettings', [AssociationSettings::class, 'index'])->name('associationSettings');
 
 Route::get('/userManagement', [UserManagement::class, 'index'])->name('userManagement');
 Route::get('/emailManagement', [EmailManagement::class, 'index'])->name('emailManagement');
 Route::get('/branchManage', [BranchManage::class, 'index'])->name('branchManage');
+Route::get('/departmentManage', [DepartmentManage::class, 'index'])->name('departmentManage');
 Route::get('/journalManage', [JournalManage::class, 'index'])->name('journalManage');
 Route::get('/employeeList', [EmployeeList::class, 'index'])->name('employeeList');
 Route::get('/employeeVacation', [VacacionesEmpleado::class, 'index'])->name('employeeVacation');
@@ -225,16 +196,19 @@ Route::post('/earning/search', [ManagePayroll::class, 'search'])->name('earning.
 Route::post('/employee-details', [EmployeeList::class, 'employeeDetails'])->name('employee.details');
 
 
+//INFORMES
+Route::post('/employeeSalaryLetter/generate',[EmployeeSalaryLetter::class, 'generate'])->name('employee.salary.letter');
 
-Route::get('/worksheet', [Worksheet::class, 'index'])->name('worksheet.index');
-Route::get('/worksheet/data', [Worksheet::class, 'data'])->name('worksheet.data');
-Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
-Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
-Route::get('/worksheet/months', [Worksheet::class, 'getMonths'])->name('worksheet.months');
-Route::get('/worksheet/periods', [Worksheet::class, 'getPeriods'])->name('worksheet.periods');
+Route::get('/vacation-report', [EmployeeVacationReport::class, 'index'])->name('vacation.report');
+Route::post('/vacation-report/search', [EmployeeVacationReport::class, 'search'])->name('vacation.report.search');
+Route::get('/employee-aguinaldo', [EmployeeAguinaldo::class, 'index'])->name('employee.aguinaldo');
+Route::post('/employee-aguinaldo/search', [EmployeeAguinaldo::class, 'search'])->name('employee.aguinaldo.search');
 
-Route::get('/summary-worksheet',[SummaryWorksheet::class, 'index'])->name('payroll.summary.index');
-Route::get('/summary-worksheet/data',[SummaryWorksheet::class, 'data'])->name('payroll.summary.data');
-Route::get('/summary-worksheet/months',[SummaryWorksheet::class, 'getMonths'])->name('payroll.summary.months');
+
+Route::get('/salary-report',[SalaryReport::class, 'index'])->name('salary-report.index');
+Route::post('/employee-monthly-salary-report/data',[SalaryReport::class, 'data'])->name('employee.salary.report.data');
+
+Route::get('/row-list-report',[RowListReport::class, 'index'])->name('row-list-report.index');
+Route::get('/row-list-report/search',[RowListReport::class, 'search'])->name('row-list-report.search');
 
 });
