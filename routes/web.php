@@ -65,6 +65,7 @@ use App\Http\Controllers\marenco\nomina\VacacionesEmpleado;
 use App\Http\Controllers\marenco\nomina\ManagePayroll;
 use App\Http\Controllers\marenco\informe\EmployeeSalaryLetter;
 use App\Http\Controllers\marenco\informe\Worksheet;
+use App\Http\Controllers\marenco\informe\SummaryWorksheet;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
 
 
@@ -231,5 +232,9 @@ Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('work
 Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
 Route::get('/worksheet/months', [Worksheet::class, 'getMonths'])->name('worksheet.months');
 Route::get('/worksheet/periods', [Worksheet::class, 'getPeriods'])->name('worksheet.periods');
+
+Route::get('/summary-worksheet',[SummaryWorksheet::class, 'index'])->name('payroll.summary.index');
+Route::get('/summary-worksheet/data',[SummaryWorksheet::class, 'data'])->name('payroll.summary.data');
+Route::get('/summary-worksheet/months',[SummaryWorksheet::class, 'getMonths'])->name('payroll.summary.months');
 
 });

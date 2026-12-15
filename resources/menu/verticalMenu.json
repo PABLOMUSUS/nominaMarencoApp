@@ -129,6 +129,11 @@
           "url": "/worksheet",
           "name": "Hoja de Trabajo de Nómina",
           "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/summary-worksheet",
+          "name": "Payroll Summary",
+          "slug": "laravel-example-user-management"
         }
       ]
     },
