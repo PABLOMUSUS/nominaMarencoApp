@@ -4,12 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Traits\BelongsToCompany;
 
 class Earning extends Model
 {
     use HasFactory;
 
     public $timestamps = false;
+
+    use BelongsToCompany;
 
     protected $table = 'earning';
 
@@ -37,10 +40,13 @@ class Earning extends Model
         'EndDate',
         'Status',
         'DateCount',
+        'company_id'
       ];
         
-      public function employee()
-      {
+      // Relación con empleado
+    public function employee()
+    {
         return $this->belongsTo(Employee::class,'Emp_ID','Emp_ID');
-      }
+    }
+
 }

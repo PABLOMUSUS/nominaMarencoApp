@@ -46,17 +46,24 @@ class Employee extends Model
         'Vacation',
         'AccountNumber',
         'Status',
-        'Created_Date'
+        'Created_Date',
+        'company_id'
     ];
-        
-    public function socialSecurity()
-{
-    return $this->belongsTo(SocialSecurity::class,'SocialSecurity','ID');
-}
+ 
+    
+    public function association()
+    {
+        return $this->belongsTo(Association::class,'Association','ID');
+    }
 
-public function association()
-{
-    return $this->belongsTo(Association::class,'Association','ID');
-}
+    public function socialSecurity()
+    {
+        return $this->belongsTo(SocialSecurity::class,'SocialSecurity','ID');
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class,'Currency','ID');
+    }
 
 }
