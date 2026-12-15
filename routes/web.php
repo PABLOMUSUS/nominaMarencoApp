@@ -68,6 +68,9 @@ use App\Http\Controllers\marenco\informe\EmployeeVacationReport;
 use App\Http\Controllers\marenco\informe\EmployeeAguinaldo;
 use App\Http\Controllers\marenco\informe\SalaryReport;
 use App\Http\Controllers\marenco\informe\RowListReport;
+use App\Http\Controllers\marenco\informe\Worksheet;
+use App\Http\Controllers\marenco\informe\SummaryWorksheet;
+use App\Http\Controllers\marenco\informe\EmployeeHistory;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
 
 
@@ -210,5 +213,21 @@ Route::post('/employee-monthly-salary-report/data',[SalaryReport::class, 'data']
 
 Route::get('/row-list-report',[RowListReport::class, 'index'])->name('row-list-report.index');
 Route::get('/row-list-report/search',[RowListReport::class, 'search'])->name('row-list-report.search');
+
+
+Route::get('/worksheet', [Worksheet::class, 'index'])->name('worksheet.index');
+Route::get('/worksheet/data', [Worksheet::class, 'data'])->name('worksheet.data');
+Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
+Route::get('/worksheet/dates', [Worksheet::class, 'getDatesByYear'])->name('worksheet.dates');
+Route::get('/worksheet/months', [Worksheet::class, 'getMonths'])->name('worksheet.months');
+Route::get('/worksheet/periods', [Worksheet::class, 'getPeriods'])->name('worksheet.periods');
+
+Route::get('/summary-worksheet',[SummaryWorksheet::class, 'index'])->name('payroll.summary.index');
+Route::get('/summary-worksheet/data',[SummaryWorksheet::class, 'data'])->name('payroll.summary.data');
+Route::get('/summary-worksheet/months',[SummaryWorksheet::class, 'getMonths'])->name('payroll.summary.months');
+
+Route::get('/employee-history',[EmployeeHistory::class, 'index'])->name('employeeHistory.index');
+Route::get('/employee-history/months',[EmployeeHistory::class, 'months'])->name('employeeHistory.months');
+Route::get('/employee-history/data',[EmployeeHistory::class, 'data'])->name('employeeHistory.data');
 
 });

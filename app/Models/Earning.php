@@ -49,4 +49,5 @@ class Earning extends Model
         return $this->belongsTo(Employee::class,'Emp_ID','Emp_ID');
     }
 
+
 }
