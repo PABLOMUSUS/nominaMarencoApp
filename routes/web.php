@@ -74,6 +74,7 @@ use App\Http\Controllers\marenco\informe\EmployeeHistory;
 use App\Http\Controllers\marenco\informe\JournalReport;
 use App\Http\Controllers\marenco\informe\PaymentProof;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
+use App\Http\Controllers\marenco\contrato\EmployeeCompletion;
 
 
 // Main Page Route
@@ -242,5 +243,11 @@ Route::get('/payment-proof/years', [PaymentProof::class, 'getYears'])->name('pay
 Route::post('/payment-proof/months', [PaymentProof::class, 'getMonths'])->name('payment.proof.months');
 Route::post('/payment-proof/periods', [PaymentProof::class, 'getPeriods'])->name('payment.proof.periods');
 Route::post('/payment-proof/search', [PaymentProof::class, 'search'])->name('payment.proof.search');
+
+
+//CONTRATO
+Route::get('/employee-completion', [EmployeeCompletion::class, 'index'])->name('employee.completion');
+Route::post('/employee-completion/search', [EmployeeCompletion::class, 'search'])->name('employee.completion.search');
+
 
 });
