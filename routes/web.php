@@ -71,6 +71,8 @@ use App\Http\Controllers\marenco\informe\RowListReport;
 use App\Http\Controllers\marenco\informe\Worksheet;
 use App\Http\Controllers\marenco\informe\SummaryWorksheet;
 use App\Http\Controllers\marenco\informe\EmployeeHistory;
+use App\Http\Controllers\marenco\informe\JournalReport;
+use App\Http\Controllers\marenco\informe\PaymentProof;
 use App\Http\Controllers\marenco\administracion\AdministraEmpresa;
 
 
@@ -229,5 +231,16 @@ Route::get('/summary-worksheet/months',[SummaryWorksheet::class, 'getMonths'])->
 Route::get('/employee-history',[EmployeeHistory::class, 'index'])->name('employeeHistory.index');
 Route::get('/employee-history/months',[EmployeeHistory::class, 'months'])->name('employeeHistory.months');
 Route::get('/employee-history/data',[EmployeeHistory::class, 'data'])->name('employeeHistory.data');
+
+Route::get('/journal-report',[JournalReport::class, 'index'])->name('journal.report.index');
+Route::post('/journal-report/search',[JournalReport::class, 'search'])->name('journal.report.search');
+Route::get('/journal-report/months',[JournalReport::class, 'getMonths'])->name('journal.report.months');
+Route::get('/journal-report/periods',[JournalReport::class, 'getPeriods'])->name('journal.report.periods');
+
+Route::get('/payment-proof', [PaymentProof::class, 'index'])->name('payment.proof.index');
+Route::get('/payment-proof/years', [PaymentProof::class, 'getYears'])->name('payment.proof.years');
+Route::post('/payment-proof/months', [PaymentProof::class, 'getMonths'])->name('payment.proof.months');
+Route::post('/payment-proof/periods', [PaymentProof::class, 'getPeriods'])->name('payment.proof.periods');
+Route::post('/payment-proof/search', [PaymentProof::class, 'search'])->name('payment.proof.search');
 
 });

@@ -154,6 +154,16 @@
           "url": "/employee-history",
           "name": "Historia del Empleado",
           "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/payment-proof",
+          "name": "Payment Proof",
+          "slug": "laravel-example-user-management"
+        },
+        {
+          "url": "/journal-report",
+          "name": "Journal Report",
+          "slug": "laravel-example-user-management"
         }
       ]
     },
