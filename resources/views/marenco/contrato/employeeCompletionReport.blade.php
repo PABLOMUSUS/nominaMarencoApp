@@ -402,7 +402,7 @@
         <div class="text-center no-print">
 
             <button type="button"
-                    class="btn btn-secondary"
+                    class="btn btn-danger"
                     onclick="printCompletionReport()">
 
                 <i class="bx bx-printer"></i>

@@ -185,6 +185,11 @@ Route::get('/seguridadSocial', [SeguridadSocial::class, 'index'])->name('segurid
 Route::get('/associationSettings', [AssociationSettings::class, 'index'])->name('associationSettings');
 
 Route::get('/userManagement', [UserManagement::class, 'index'])->name('userManagement');
+Route::post('/users/store', [UserManagement::class, 'store'])->name('users.store');
+Route::put('/users/update/{id}', [UserManagement::class, 'update'])->name('users.update');
+Route::delete('/users/delete/{id}', [UserManagement::class, 'destroy'])->name('users.destroy');
+
+
 Route::get('/emailManagement', [EmailManagement::class, 'index'])->name('emailManagement');
 Route::get('/branchManage', [BranchManage::class, 'index'])->name('branchManage');
 Route::get('/departmentManage', [DepartmentManage::class, 'index'])->name('departmentManage');
