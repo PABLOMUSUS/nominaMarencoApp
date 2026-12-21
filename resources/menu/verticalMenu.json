@@ -169,7 +169,7 @@
     },
     {
       "name": "Contrato",
-      "icon": "menu-icon icon-base bx bx-chat",
+      "icon": "menu-icon icon-base bx bx-book",
       "slug": "app-chat",
       "submenu": [
         {
