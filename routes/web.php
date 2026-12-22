@@ -191,6 +191,10 @@ Route::delete('/users/delete/{id}', [UserManagement::class, 'destroy'])->name('u
 
 
 Route::get('/emailManagement', [EmailManagement::class, 'index'])->name('emailManagement');
+Route::post('/company-email/store',[EmailManagement::class, 'store'])->name('company_email.store');
+Route::put('/company-email/update/{id}',[EmailManagement::class, 'update'])->name('company_email.update');
+Route::delete('/company-email/delete/{id}',[CompanyEmailConfigController::class, 'destroy'])->name('company_email.delete');
+
 Route::get('/branchManage', [BranchManage::class, 'index'])->name('branchManage');
 Route::get('/departmentManage', [DepartmentManage::class, 'index'])->name('departmentManage');
 Route::get('/journalManage', [JournalManage::class, 'index'])->name('journalManage');
