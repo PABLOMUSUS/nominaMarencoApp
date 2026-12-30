@@ -36,7 +36,7 @@ class Company extends Model
         'Web_Url'
     ];
         
-    public function users()
+    /*public function users()
 {
     return $this->belongsToMany(
         LoginDetail::class,
@@ -45,6 +45,16 @@ class Company extends Model
         'user_id',
         'id',
         'ID'
+    );
+}*/
+
+
+public function users()
+{
+    return $this->hasMany(
+        LoginDetail::class,
+        'Employee_id',
+        'Comp_UID'
     );
 }
 

@@ -22,7 +22,7 @@
 
         <div class="table-responsive">
             <table id="tablaEmailManagement" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
                         <th style="text-align:center;">Email Address</th>
                         <th style="text-align:center;">SMTP Password</th>
@@ -35,10 +35,10 @@
                 <tbody>
                     @foreach ($emailManagement as $emailList)
                         <tr>
-                            <td>{{ $emailList->Company_Email }}</td>
-                            <td>{{ $emailList->Company_Email_Password }}</td>
-                            <td>{{ $emailList->Host_Server }}</td>
-                            <td>SSL</td>
+                            <td style="text-align:center;">{{ $emailList->Company_Email }}</td>
+                            <td style="text-align:center;">{{ $emailList->Company_Email_Password }}</td>
+                            <td style="text-align:center;">{{ $emailList->Host_Server }}</td>
+                            <td style="text-align:center;">SSL</td>
                             <td style="text-align:center;">
 
 @if(Auth::user()->Account_Type == 'Admin' || Auth::user()->Account_Type == 'Operator')

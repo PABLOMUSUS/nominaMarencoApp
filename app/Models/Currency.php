@@ -12,7 +12,7 @@ class Currency extends Model
 
     public $timestamps = false;
 
-    //use BelongsToCompany;
+    use BelongsToCompany;
 
     protected $table = 'currency';
 
@@ -22,7 +22,8 @@ class Currency extends Model
         'Curreny',
         'Format',
         'Name',
-        'Status'
+        'Status',
+        'company_id'
     ];
         
 }

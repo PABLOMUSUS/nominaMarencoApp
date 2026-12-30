@@ -142,31 +142,31 @@
                    class="table table-hover table-bordered nowrap"
                    style="width:100%">
 
-                <thead class="thead-light">
+                <thead class="table-dark">
 
                     <tr>
-                        <th>Empleado</th>
-                        <th>Nombre</th>
-                        <th>Departamento</th>
-                        <th>Salario básico</th>
-                        <th>Hora extra 1</th>
-                        <th>Hora extra 2</th>
-                        <th>Ordinario</th>
-                        <th>Bonificación</th>
-                        <th>Comisión</th>
-                        <th>Asignaciones</th>
-                        <th>Otros ingresos</th>
-                        <th>Salario bruto</th>
-                        <th>Seguridad social</th>
-                        <th>Asociación</th>
-                        <th>Impuesto</th>
-                        <th>Préstamo</th>
-                        <th>Evaluación</th>
-                        <th>Otras deducciones</th>
-                        <th>Total deducciones</th>
-                        <th>Salario neto</th>
-                        <th>Fecha</th>
-                        <th>Estado</th>
+                        <th style="text-align:center;">Empleado</th>
+                        <th style="text-align:center;">Nombre</th>
+                        <th style="text-align:center;">Departamento</th>
+                        <th style="text-align:center;">Salario básico</th>
+                        <th style="text-align:center;">Hora extra 1</th>
+                        <th style="text-align:center;">Hora extra 2</th>
+                        <th style="text-align:center;">Ordinario</th>
+                        <th style="text-align:center;">Bonificación</th>
+                        <th style="text-align:center;">Comisión</th>
+                        <th style="text-align:center;">Asignaciones</th>
+                        <th style="text-align:center;">Otros ingresos</th>
+                        <th style="text-align:center;">Salario bruto</th>
+                        <th style="text-align:center;">Seguridad social</th>
+                        <th style="text-align:center;">Asociación</th>
+                        <th style="text-align:center;">Impuesto</th>
+                        <th style="text-align:center;">Préstamo</th>
+                        <th style="text-align:center;">Evaluación</th>
+                        <th style="text-align:center;">Otras deducciones</th>
+                        <th style="text-align:center;">Total deducciones</th>
+                        <th style="text-align:center;">Salario neto</th>
+                        <th style="text-align:center;">Fecha</th>
+                        <th style="text-align:center;">Estado</th>
                     </tr>
 
                 </thead>

@@ -80,8 +80,12 @@ class EmployeeVacationReport extends Controller
         $country = $employee->Nationality;
         $department = $employee->Department;
 
-         // EMPRESA ACTUAL
-        $company = Company::first();
+        // EMPRESA ACTUAL
+        $companyId = Session::get('company_id');
+        $company = Company::where(
+            'ID',
+            $companyId
+        )->first();
 
         if (!$company) {
             return response('No se encontró la empresa seleccionada.', 404);

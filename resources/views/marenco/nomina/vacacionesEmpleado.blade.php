@@ -13,34 +13,28 @@
             <table id="tablaVacaciones" class="table table-hover table-bordered">
                 <thead class="table-dark">
                     <tr>
-                        <th>Ingrese el número de Cédula</th>
-                        <th>Nombre completo</th>
-                        <th>Día de trabajo</th>
-                        <th>Día pedido</th>
-                        <th>Fecha de consulta</th>
-                        <th>Fecha de disfrute</th>
-                        <th>Estatus</th>
+                        <th style="text-align:center;">Ingrese el número de Cédula</th>
+                        <th style="text-align:center;">Nombre completo</th>
+                        <th style="text-align:center;">Día de trabajo</th>
+                        <th style="text-align:center;">Día pedido</th>
+                        <th style="text-align:center;">Fecha de consulta</th>
+                        <th style="text-align:center;">Fecha de disfrute</th>
+                        <th style="text-align:center;">Estatus</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse ($vacacionesEmpleado as $vacacion)
+                    @foreach ($vacacionesEmpleado as $vacacion)
                         <tr>
-                            <td>{!! $vacacion->ButtonAction !!}</td>
-                            <td>{{ $vacacion->FullName }}</td>
-                            <td>{{ $vacacion->PaymentTypes }}</td>
-                            <td>{{ $vacacion->Days_Asked }}</td>
-                            <td>{{ $vacacion->VDates }}</td>
-                            <td>{{ $vacacion->Enjoy_Date }}</td>
-                            <td>{!! $vacacion->StatusLabel !!}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center">
-                                No hay registros disponibles.
-                            </td>
-                        </tr>
-                    @endforelse
+                            <td style="text-align:center;">{!! $vacacion->ButtonAction !!}</td>
+                            <td style="text-align:center;">{{ $vacacion->FullName }}</td>
+                            <td style="text-align:center;">{{ $vacacion->PaymentTypes }}</td>
+                            <td style="text-align:center;">{{ $vacacion->Days_Asked }}</td>
+                            <td style="text-align:center;">{{ $vacacion->VDates }}</td>
+                            <td style="text-align:center;">{{ $vacacion->Enjoy_Date }}</td>
+                            <td style="text-align:center;">{!! $vacacion->StatusLabel !!}</td>
+                        </tr>              
+                    @endforeach
                 </tbody>
             </table>
         </div>

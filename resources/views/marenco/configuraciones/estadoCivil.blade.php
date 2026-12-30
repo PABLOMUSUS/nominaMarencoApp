@@ -23,9 +23,9 @@
 
         <div class="table-responsive">
             <table id="tablaEstadoCivil" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
-                        <th style="text-align:center;">ID</th>
+                        <!--<th style="text-align:center;">ID</th>-->
                         <th style="text-align:center;">Estado Civil</th>
                         <th style="text-align:center;">Valor del Estado Civil</th>
                         <th style="text-align:center;">Acciones</th>
@@ -35,7 +35,7 @@
                 <tbody>
                     @foreach ($estadoCivil as $civil)
                         <tr>
-                            <td style="text-align:center;">{{ $civil->ID }}</td>
+                           <!-- <td style="text-align:center;">{{ $civil->ID }}</td>  -->
                             <td style="text-align:center;">{{ $civil->Married }}</td>
                             <td style="text-align:center;">{{ $civil->Married_Value }}</td>
                             <td style="text-align:center;">
@@ -43,18 +43,18 @@
                              @if(Auth::user()->Account_Type == 'Admin' || Auth::user()->Account_Type == 'Operator')
 
                                  <button type="button"
-                        class="btn btn-sm btn-warning edit_estado_civil"
+                        class="btn btn-warning edit_estado_civil"
                         data-id="{{ $civil->ID }}"
                         data-married="{{ $civil->Married }}"
                         data-value="{{ $civil->Married_Value }}">
-                    <i class="bx bx-edit"></i> Editar
+                    <i class="bx bx-edit"></i>
                 </button>
 
                 <button type="button"
-                        class="btn btn-sm btn-danger delete_estado_civil"
+                        class="btn btn-danger delete_estado_civil"
                         data-id="{{ $civil->ID }}"
                         data-married="{{ $civil->Married }}">
-                    <i class="bx bx-trash"></i> Eliminar
+                    <i class="bx bx-trash"></i>
                 </button>
 
                 @endif 

@@ -22,9 +22,9 @@
 
         <div class="table-responsive">
             <table id="tablaMonedas" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
-                        <th style="text-align:center;">ID</th>
+                        <!--<th style="text-align:center;">ID</th>-->
                         <th style="text-align:center;">Nombre</th>
                         <th style="text-align:center;">Signo</th>
                         <th style="text-align:center;">Formato</th>
@@ -35,29 +35,29 @@
                 <tbody>
                     @foreach ($monedas as $moneda)
                         <tr>
-                            <td>{{ $moneda->ID }}</td>
-                            <td>{{ $moneda->Name }}</td>
-                            <td>{{ $moneda->Curreny }}</td>
-                            <td>{{ $moneda->Format }}</td>
+                            <!--<td style="text-align:center;">{{ $moneda->ID }}</td>-->
+                            <td style="text-align:center;">{{ $moneda->Name }}</td>
+                            <td style="text-align:center;">{{ $moneda->Curreny }}</td>
+                            <td style="text-align:center;">{{ $moneda->Format }}</td>
                             <td style="text-align:center;">
 
                              @if(Auth::user()->Account_Type == 'Admin' || Auth::user()->Account_Type == 'Operator')
 
                                  <button type="button"
-        class="btn btn-sm btn-warning edit_currency"
+        class="btn btn-warning edit_currency"
         data-id="{{ $moneda->ID }}"
         data-curreny="{{ $moneda->Curreny }}"
         data-format="{{ $moneda->Format }}"
         data-name="{{ $moneda->Name }}"
         data-status="{{ $moneda->Status }}">
-    <i class="bx bx-edit"></i> Editar
+    <i class="bx bx-edit"></i>
 </button>
 
 <button type="button"
-        class="btn btn-sm btn-danger delete_currency"
+        class="btn btn-danger delete_currency"
         data-id="{{ $moneda->ID }}"
         data-curreny="{{ $moneda->Curreny }}">
-    <i class="bx bx-trash"></i> Eliminar
+    <i class="bx bx-trash"></i>
 </button>
 
                 @endif 

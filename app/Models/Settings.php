@@ -4,12 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Traits\BelongsToCompany;
 
 class Settings extends Model
 {
     use HasFactory;
 
     public $timestamps = false;
+
+    use BelongsToCompany;
 
     protected $table = 'settings';
 
@@ -18,7 +21,8 @@ class Settings extends Model
     protected $fillable = [
         'Salary',
         'Salary2',
-        'TaxRate'
+        'TaxRate',
+        'company_id'
     ];
         
 }

@@ -22,7 +22,7 @@
 
         <div class="table-responsive">
             <table id="tablaUserManagement" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
                         <th style="text-align:center;">Username</th>
                         <th style="text-align:center;">Email de la Sucursal</th>

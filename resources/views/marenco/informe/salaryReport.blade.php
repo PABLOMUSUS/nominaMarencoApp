@@ -89,16 +89,16 @@
     class="table table-hover table-bordered"
     id="load_employee_monthly_salary_report_table">
 
-    <thead>
+    <thead class="table-dark">
         <tr>
-            <th>Identificación del empleado</th>
-            <th>Nombre completo</th>
-            <th>Seguro social</th>
-            <th>Asociación</th>
-            <th>Moneda</th>
-            <th>Salario bruto</th>
-            <th>Mes</th>
-            <th>Estado</th>
+            <th style="text-align:center;">Identificación del empleado</th>
+            <th style="text-align:center;">Nombre completo</th>
+            <th style="text-align:center;">Seguro social</th>
+            <th style="text-align:center;">Asociación</th>
+            <th style="text-align:center;">Moneda</th>
+            <th style="text-align:center;">Salario bruto</th>
+            <th style="text-align:center;">Mes</th>
+            <th style="text-align:center;">Estado</th>
         </tr>
     </thead>
 
@@ -108,21 +108,21 @@
 
             <tr>
 
-                <td>{!! $employee->ViewButton !!}</td>
+                <td style="text-align:center;">{!! $employee->ViewButton !!}</td>
 
-                <td>{{ $employee->FullName }}</td>
+                <td style="text-align:center;">{{ $employee->FullName }}</td>
 
-                <td>{{ $employee->SocialSecurity }}</td>
+                <td style="text-align:center;">{{ $employee->SocialSecurity }}</td>
 
-                <td>{{ $employee->Association }}</td>
+                <td style="text-align:center;">{{ $employee->Association }}</td>
 
-                <td>{{ $employee->Currency }}</td>
+                <td style="text-align:center;">{{ $employee->Currency }}</td>
 
-                <td>{{ number_format($employee->GrossSalary, 2) }}</td>
+                <td style="text-align:center;">{{ number_format($employee->GrossSalary, 2) }}</td>
 
-                <td>{{ $employee->Date }}</td>
+                <td style="text-align:center;">{{ $employee->Date }}</td>
 
-                <td>{!! $employee->StatusLabel !!}</td>
+                <td style="text-align:center;">{!! $employee->StatusLabel !!}</td>
 
             </tr>
 

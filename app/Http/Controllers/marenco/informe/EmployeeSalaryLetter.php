@@ -50,7 +50,11 @@ class EmployeeSalaryLetter extends Controller
         ]);
 
         // EMPRESA ACTUAL
-        $company = Company::first();
+        $companyId = Session::get('company_id');
+        $company = Company::where(
+            'ID',
+            $companyId
+        )->first();
 
         if (!$company) {
             return response('No se encontró la empresa seleccionada.', 404);

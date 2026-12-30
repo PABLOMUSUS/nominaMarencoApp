@@ -21,7 +21,7 @@ class Employee extends Model
     protected $fillable = [
         'Employee_id',
         'Emp_ID',
-        'Firsname',
+        'Firstname',
         'Lastname',
         'Gender',
         'Nationality',
@@ -66,4 +66,8 @@ class Employee extends Model
         return $this->belongsTo(Currency::class,'Currency','ID');
     }
 
+    public function loginDetail()
+    {
+        return $this->hasOne(LoginDetail::class,'Employee_id','Employee_id');
+    }
 }

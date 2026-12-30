@@ -35,7 +35,7 @@ class LoginDetail extends Authenticatable
         return $this->Password;
     }
 
-    public function companies()
+   /* public function companies()
 {
     return $this->belongsToMany(
         Company::class,
@@ -45,6 +45,29 @@ class LoginDetail extends Authenticatable
         'ID',
         'id'
     );
+}*/
+
+public function companies()
+{
+    return Company::whereHas('users', function ($query) {
+        $query->where('Employee_id', $this->Employee_id);
+    });
 }
+
+public function employee()
+{
+    return $this->belongsTo(Employee::class,'Employee_id','Employee_id');
+}
+
+
+public function company()
+{
+    return $this->belongsTo(
+        Company::class,
+        'company_id',
+        'ID'
+    );
+}
+
 
 }

@@ -113,43 +113,43 @@
                    class="table table-striped table-bordered table-hover"
                    width="100%">
 
-                <thead>
+                <thead class="table-dark">
 
                     <tr>
 
-                        <th>Empleado</th>
+                        <th style="text-align:center;">Empleado</th>
 
-                        <th>Nombre</th>
+                        <th style="text-align:center;">Nombre</th>
 
-                        <th>Bonificación</th>
+                        <th style="text-align:center;">Bonificación</th>
 
-                        <th>Comisión</th>
+                        <th style="text-align:center;">Comisión</th>
 
-                        <th>Asignaciones</th>
+                        <th style="text-align:center;">Asignaciones</th>
 
-                        <th>Otros ingresos</th>
+                        <th style="text-align:center;">Otros ingresos</th>
 
-                        <th>Hora extra 1</th>
+                        <th style="text-align:center;">Hora extra 1</th>
 
-                        <th>Hora extra 2</th>
+                        <th style="text-align:center;">Hora extra 2</th>
 
-                        <th>Ordinario</th>
+                        <th style="text-align:center;">Ordinario</th>
 
-                        <th>Préstamo</th>
+                        <th style="text-align:center;">Préstamo</th>
 
-                        <th>Evaluación</th>
+                        <th style="text-align:center;">Evaluación</th>
 
-                        <th>Salario bruto</th>
+                        <th style="text-align:center;">Salario bruto</th>
 
-                        <th>Otras deducciones</th>
+                        <th style="text-align:center;">Otras deducciones</th>
 
-                        <th>Salario básico</th>
+                        <th style="text-align:center;">Salario básico</th>
 
-                        <th>Salario neto</th>
+                        <th style="text-align:center;">Salario neto</th>
 
-                        <th>Fecha</th>
+                        <th style="text-align:center;">Fecha</th>
 
-                        <th>Estado</th>
+                        <th style="text-align:center;">Estado</th>
 
                     </tr>
 

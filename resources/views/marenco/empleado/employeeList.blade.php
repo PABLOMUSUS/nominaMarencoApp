@@ -34,44 +34,38 @@
 
         <div class="table-responsive">
             <table id="tablaEmployeeList" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
-                        <th>Employee ID</th>
-                        <th>Nombre Completo</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Sucursal</th>
-                        <th>Departamento</th>
-                        <th>Nota Final del Contrato</th>
-                        <th>Monedas</th>
-                        <th>Salario</th>
-                        <th>Fecha Registro</th>
-                        <th>Estatus</th>
+                        <th style="text-align:center;">Employee ID</th>
+                        <th style="text-align:center;">Nombre Completo</th>
+                        <th style="text-align:center;">Start Date</th>
+                        <th style="text-align:center;">End Date</th>
+                        <th style="text-align:center;">Sucursal</th>
+                        <th style="text-align:center;">Departamento</th>
+                        <th style="text-align:center;">Nota Final del Contrato</th>
+                        <th style="text-align:center;">Monedas</th>
+                        <th style="text-align:center;">Salario</th>
+                        <th style="text-align:center;">Fecha Registro</th>
+                        <th style="text-align:center;">Estatus</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse ($employeeList  as $employee)
+                    @foreach ($employeeList  as $employee)
                         <tr>
-                            <td>{!! $employee->ButtonAction !!}</td>
-                            <td>{{ $employee->FullName  }}</td>
-                            <td>{{ $employee->HireDate  }}</td>
-                            <td>{{ $employee->end_date  }}</td>
-                            <td>{{ $employee->Branch  }}</td>
-                            <td>{{ $employee->Department  }}</td>
-                            <td>{{ $employee->Comments  }}</td>
-                            <td>{{ $employee->Curreny  }}</td>
-                            <td>{{ $employee->Salary  }}</td>
-                            <td>{{ $employee->Created_Date  }}</td>
-                            <td>{!! $employee->StatusLabel !!}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center">
-                                No hay registros disponibles.
-                            </td>
-                        </tr>
-                    @endforelse
+                            <td style="text-align:center;">{!! $employee->ButtonAction !!}</td>
+                            <td style="text-align:center;">{{ $employee->FullName  }}</td>
+                            <td style="text-align:center;">{{ $employee->HireDate  }}</td>
+                            <td style="text-align:center;">{{ $employee->end_date  }}</td>
+                            <td style="text-align:center;">{{ $employee->Branch  }}</td>
+                            <td style="text-align:center;">{{ $employee->Department  }}</td>
+                            <td style="text-align:center;">{{ $employee->Comments  }}</td>
+                            <td style="text-align:center;">{{ $employee->Curreny  }}</td>
+                            <td style="text-align:center;">{{ $employee->Salary  }}</td>
+                            <td style="text-align:center;">{{ $employee->Created_Date  }}</td>
+                            <td style="text-align:center;">{!! $employee->StatusLabel !!}</td>
+                        </tr>                   
+                    @endforeach
                 </tbody>
             </table>
         </div>
@@ -216,7 +210,7 @@
 
                             <div class="col-md-6 mb-2">
                                 <small class="text-muted">Position</small>
-                                <h6 id="position"></h6>
+                                <h6 id="positionDesc"></h6>
                             </div>
 
                             <div class="col-md-6 mb-2">
@@ -288,9 +282,9 @@
 
             <!-- FOOTER -->
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary"
+                <button type="button" class="btn btn-danger"
         data-bs-dismiss="modal">
-    <i class="bx bx-x"></i> Close
+    <i class="bx bx-x"></i> Cerrar
 </button>
             </div>
 
@@ -394,6 +388,7 @@ $(document).on('click', '.view_emp_details', function(e) {
             $('#branch_name_view').html(json.branch_name);
             $('#department_name_view').html(json.department_name);
             $('#position').html(json.position);
+            $('#positionDesc').html(json.position);
             $('#email_view').html(json.email);
 
             $('#image').html(

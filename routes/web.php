@@ -61,6 +61,7 @@ use App\Http\Controllers\marenco\compania\BranchManage;
 use App\Http\Controllers\marenco\compania\DepartmentManage;
 use App\Http\Controllers\marenco\compania\JournalManage;
 use App\Http\Controllers\marenco\empleado\EmployeeList;
+use App\Http\Controllers\marenco\empleado\AddEmployee;
 use App\Http\Controllers\marenco\nomina\VacacionesEmpleado;
 use App\Http\Controllers\marenco\nomina\ManagePayroll;
 use App\Http\Controllers\marenco\informe\EmployeeSalaryLetter;
@@ -165,13 +166,16 @@ Route::get('/cambiar-empresa',[AdministraEmpresa::class, 'change'])->name('compa
 
 Route::get('/inicio', [Inicio::class, 'index'])->name('inicio');
 Route::get('/estadoCivil', [EstadoCivil::class, 'index'])->name('estadoCivil');
+
 Route::get('/moneda', [Moneda::class, 'index'])->name('moneda');
 Route::post('/currency/store', [Moneda::class, 'store'])->name('currency.store');
 Route::post('/currency/update/{id}', [Moneda::class, 'update'])->name('currency.update');
 Route::delete('/currency/delete/{id}', [Moneda::class, 'destroy'])->name('currency.delete');
+
 Route::post('/estado-civil/store', [EstadoCivil::class, 'store'])->name('estado_civil.store');
 Route::put('/estado-civil/update/{id}',[EstadoCivil::class, 'update'])->name('estado_civil.update');
 Route::delete('/estado-civil/delete/{id}',[EstadoCivil::class, 'destroy'])->name('estado_civil.destroy');
+
 Route::get('/vacaciones', [Vacaciones::class, 'index'])->name('vacaciones');
 Route::post('/vacation/store', [Vacaciones::class, 'store'])->name('vacation.store');
 Route::post('/vacation/update/{id}', [Vacaciones::class, 'update'])->name('vacation.update');
@@ -180,9 +184,24 @@ Route::delete('/vacation/delete/{id}', [Vacaciones::class, 'destroy'])->name('va
 Route::get('/impuesto-salarial', [ImpuestoSalarial::class, 'index'])->name('impuesto-salarial');
 //Route::get('/estadoCivil', [EstadoCivil::class, 'index'])->name('estadoCivil');
 Route::get('/impuestoFamiliar', [ImpuestoFamiliar::class, 'index'])->name('impuestoFamiliar');
+Route::post('/family-tax/store',[ImpuestoFamiliar::class, 'store'])->name('family_tax.store');
+Route::post('/family-tax/update/{id}',[ImpuestoFamiliar::class, 'update'])->name('family_tax.update');
+Route::delete('/family-tax/delete/{id}',[ImpuestoFamiliar::class, 'destroy'])->name('family_tax.destroy');
+
 Route::get('/impuestoSalarial', [ImpuestoSalarial::class, 'index'])->name('impuestoSalarial');
+Route::post('/settings/store',[ImpuestoSalarial::class, 'store'])->name('settings.store');
+Route::post('/settings/update/{id}',[ImpuestoSalarial::class, 'update'])->name('settings.update');
+Route::delete('/settings/delete/{id}',[ImpuestoSalarial::class, 'destroy'])->name('settings.destroy');
+
 Route::get('/seguridadSocial', [SeguridadSocial::class, 'index'])->name('seguridadSocial');
+Route::post('/social-security/store',[SeguridadSocial::class, 'store'])->name('social_security.store');
+Route::post('/social-security/update/{id}',[SeguridadSocial::class, 'update'])->name('social_security.update');
+Route::delete('/social-security/delete/{id}',[SeguridadSocial::class, 'destroy'])->name('social_security.destroy');
+
 Route::get('/associationSettings', [AssociationSettings::class, 'index'])->name('associationSettings');
+Route::post('/association/store',[AssociationSettings::class, 'store'])->name('association.store');
+Route::post('/association/update/{id}',[AssociationSettings::class, 'update'])->name('association.update');
+Route::delete('/association/delete/{id}',[AssociationSettings::class, 'destroy'])->name('association.destroy');
 
 Route::get('/userManagement', [UserManagement::class, 'index'])->name('userManagement');
 Route::post('/users/store', [UserManagement::class, 'store'])->name('users.store');
@@ -196,9 +215,25 @@ Route::put('/company-email/update/{id}',[EmailManagement::class, 'update'])->nam
 Route::delete('/company-email/delete/{id}',[CompanyEmailConfigController::class, 'destroy'])->name('company_email.delete');
 
 Route::get('/branchManage', [BranchManage::class, 'index'])->name('branchManage');
+Route::post('/branches/store', [BranchManage::class, 'store'])->name('branches.store');
+Route::put('/branches/update/{id}', [BranchManage::class, 'update'])->name('branches.update');
+Route::delete('/branches/delete/{id}', [BranchManage::class, 'destroy'])->name('branches.delete');
+
 Route::get('/departmentManage', [DepartmentManage::class, 'index'])->name('departmentManage');
+Route::post('/departments/store', [DepartmentManage::class, 'store'])->name('departments.store');
+Route::put('/departments/update/{id}', [DepartmentManage::class, 'update'])->name('departments.update');
+Route::delete('/departments/delete/{id}', [DepartmentManage::class, 'destroy'])->name('departments.delete');
+
 Route::get('/journalManage', [JournalManage::class, 'index'])->name('journalManage');
+Route::post('/journal-reports/store', [JournalManage::class, 'store'])->name('journal_reports.store');
+Route::put('/journal-reports/update/{id}', [JournalManage::class, 'update'])->name('journal_reports.update');
+Route::delete('/journal-reports/delete/{id}', [JournalManage::class, 'destroy'])->name('journal_reports.delete');
+
 Route::get('/employeeList', [EmployeeList::class, 'index'])->name('employeeList');
+
+Route::post('/addEmployees/store', [AddEmployee::class, 'store'])->name('addEmployees.store');
+Route::get('/addEmployees', [AddEmployee::class, 'index'])->name('addEmployees.index');
+
 Route::get('/employeeVacation', [VacacionesEmpleado::class, 'index'])->name('employeeVacation');
 Route::get('/managePayroll', [ManagePayroll::class, 'index'])->name('managePayroll');
 Route::get('/employeeSalaryLetter', [EmployeeSalaryLetter::class, 'index'])->name('employeeSalaryLetter');

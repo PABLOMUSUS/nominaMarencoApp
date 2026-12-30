@@ -39,7 +39,7 @@ public function index()
         ]);
 
         $employeeId = $request->employee_id;
-
+        
         // Buscar empleado de la empresa seleccionada
         $employee = Employee::where('Emp_ID', $employeeId)
             ->where('Status', 'Active')
@@ -50,6 +50,10 @@ public function index()
                 'error' => 'Empleado no encontrado'
             ], 404);
         }
+
+
+        // EMPRESA ACTUAL
+        $companyId = Session::get('company_id');
 
         // Obtener tipo de pago
         $paymentType = (int) $employee->PaymentType;
@@ -86,6 +90,7 @@ public function index()
         // Obtener los ingresos del empleado
         $earnings = Earning::where('Emp_ID', $employeeId)
             ->where('Status', 'Active')
+            ->where('company_id',$companyId)
             ->whereBetween('Dates', [
                 $startDate->toDateString(),
                 $endDate->toDateString()
@@ -135,6 +140,7 @@ public function index()
         // Obtener fecha inicial de diciembre dentro del período
         $firstDecember = Earning::where('Emp_ID', $employeeId)
             ->where('Status', 'Active')
+            ->where('company_id',$companyId)
             ->whereYear('Dates', $startDate->year)
             ->whereMonth('Dates', 12)
             ->orderBy('Dates', 'ASC')
@@ -151,8 +157,13 @@ public function index()
         $periodTo = $lastEarning->Dates;
         $endDatePayroll = $lastEarning->EndDate;
 
-         // EMPRESA ACTUAL
-        $company = Company::first();
+        // EMPRESA ACTUAL
+        //$companyId = Session::get('company_id');
+        $company = Company::where(
+            'ID',
+            $companyId
+        )->first();
+
 
         if (!$company) {
             return response('No se encontró la empresa seleccionada.', 404);

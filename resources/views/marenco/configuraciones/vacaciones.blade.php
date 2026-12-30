@@ -22,39 +22,39 @@
 
         <div class="table-responsive">
             <table id="tablaVacaciones" class="table table-hover table-bordered">
-                <thead>
+                <thead class="table-dark">
                     <tr>
-                        <th>Código de Vacaciones</th>
-                        <th>Número de Días</th>
-                        <th>Acciones</th>
+                        <th style="text-align:center;">Código de Vacaciones</th>
+                        <th style="text-align:center;">Número de Días</th>
+                        <th style="text-align:center;">Acciones</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     @foreach ($vacaciones as $vacacion)
                         <tr>
-                            <td>{{ $vacacion->Vacation_Code }}</td>
-                            <td>{{ $vacacion->Vacation_Day }}</td>
-                             <td style="text-align:center;">
+                            <td style="text-align:center;">{{ $vacacion->Vacation_Code }}</td>
+                            <td style="text-align:center;">{{ $vacacion->Vacation_Day }}</td>
+                            <td style="text-align:center;">
 
                              @if(Auth::user()->Account_Type == 'Admin' || Auth::user()->Account_Type == 'Operator')
 
                              
 <!-- EDITAR -->
 <button type="button"
-        class="btn btn-sm btn-warning edit_vacation"
+        class="btn btn-warning edit_vacation"
         data-id="{{ $vacacion->ID }}"
         data-code="{{ $vacacion->Vacation_Code }}"
         data-day="{{ $vacacion->Vacation_Day }}">
-    <i class="bx bx-edit"></i> Editar
+    <i class="bx bx-edit"></i>
 </button>
 
 <!-- ELIMINAR -->
 <button type="button"
-        class="btn btn-sm btn-danger delete_vacation"
+        class="btn btn-danger delete_vacation"
         data-id="{{ $vacacion->ID }}"
         data-code="{{ $vacacion->Vacation_Code }}">
-    <i class="bx bx-trash"></i> Eliminar
+    <i class="bx bx-trash"></i>
 </button>
 
                                 
